@@ -1,0 +1,55 @@
+{
+  "Классика": {},
+  "Сакура": {
+    "bg": "#1d1025",
+    "eye": "#ff97c3",
+    "lip": "#ffe4f2",
+    "accent": "#fa6196",
+    "cheeks": 2,
+    "idle": 2,
+    "gap": 137
+  },
+  "Янтарь": {
+    "bg": "#160e05",
+    "eye": "#ffc045",
+    "lip": "#fff0af",
+    "accent": "#f38022",
+    "frame": 2,
+    "mouth": 4,
+    "think": 1,
+    "scale": 135
+  },
+  "Полярная ночь": {
+    "bg": "#091635",
+    "eye": "#92bbff",
+    "lip": "#cdeaff",
+    "accent": "#4575ea",
+    "frame": 1,
+    "idle": 22,
+    "blink": 55,
+    "drift": 60
+  },
+  "Матча": {
+    "bg": "#0a2019",
+    "eye": "#bbff83",
+    "lip": "#eeffdf",
+    "accent": "#65db9c",
+    "mouth": 3,
+    "cheeks": 1,
+    "idle": 12,
+    "scale": 112
+  },
+  "Киберпанк": {
+    "bg": "#10052a",
+    "eye": "#b389ff",
+    "lip": "#ff5fbd",
+    "accent": "#43f4eb",
+    "frame": 2,
+    "idle": 18,
+    "listen": 1,
+    "think": 15,
+    "drift": 12,
+    "mouth": 4,
+    "width": 30
+  }
+}

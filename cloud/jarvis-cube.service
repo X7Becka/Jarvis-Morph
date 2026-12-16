@@ -1,0 +1,26 @@
+[Unit]
+Description=Jarvis cube voice service
+After=network-online.target
+[Service]
+DynamicUser=yes
+StateDirectory=jarvis
+StateDirectoryMode=0700
+WorkingDirectory=/opt/jarvis
+LoadCredential=commandcode.key:/etc/jarvis/commandcode.key
+LoadCredential=device.key:/etc/jarvis/device.key
+Environment=HOME=/var/lib/jarvis PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+ExecStart=/opt/jarvis/venv/bin/python -u server.py
+Restart=on-failure
+RestartSec=4
+PrivateTmp=true
+NoNewPrivileges=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+MemoryMax=1G
+OOMPolicy=continue
+CPUWeight=30
+TasksMax=256
+UMask=0077
+[Install]
+WantedBy=multi-user.target
