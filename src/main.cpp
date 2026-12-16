@@ -133,7 +133,7 @@ void setup(){
   Serial.setTxBufferSize(8192);
   Serial.begin(115200);
   Serial.setTimeout(2500);
-  // TFT_eSPI rotation 0 matches the former Adafruit rotation 2 (MADCTL RGB).
+  // TFT_eSPI rotation 0 matches the former Adafruit rotation 2.
   lcd.init();
   lcd.setRotation(0);
   lcd.fillScreen(TFT_BLACK);
@@ -157,7 +157,14 @@ void loop(){
     if(line=="PING") Serial.printf("JARVIS 1 %u\n",ESP.getPsramSize());
     else if(line=="BODY")body::status();
     else if(line=="NET")Serial.printf("NET %d %d %d %d\n",linked(),deviceKey.length()==64,WiFi.status(),WiFi.RSSI());
-    else if(line=="CHECK"){
+    else if(line=="COLORS" && !portal){
+      face(Preview);
+      xSemaphoreTake(displayLock,portMAX_DELAY);
+      screen.testColors();
+      xSemaphoreGive(displayLock);
+      previewUntil=millis()+10000;
+      Serial.printf("COLORS %s R G B\n",TFT_MAD_COLOR_ORDER==TFT_MAD_BGR?"BGR":"RGB");
+    }else if(line=="CHECK"){
       Serial.printf("CHECK %d\n",stream::check());
     }else if(line.startsWith("TEST ")){
       int n=line.substring(5).toInt();

@@ -20,7 +20,7 @@ class GrokFace {
   }
   Look look;
   float jaw=0, smile=1;
-  bool showInfo=false;
+  bool showInfo=false,colorBars=false;
   char clock[6]="--:--", meters[48]={};
   void caption(const char* text,int y,uint16_t color,int scale){
     auto &s=eyes.sprite();
@@ -96,7 +96,9 @@ public:
     if(!look.drift)eyes.centerGaze(0);
     enter(state,eyes.grokExpression());
   }
+  void testColors(){cancelIllustration();colorBars=true;}
   void enter(Mode state, Emotion expression){
+    colorBars=false;
     reacting=false;
     if(state!=Idle && state!=Speaking && state!=Preview){morph.stop();atmosphere.reset();}
     if(state==Speaking)base=expression;
@@ -144,6 +146,11 @@ public:
       caption("Wi-Fi password",80,TFT_WHITE,1);
       caption(pin,100,TFT_WHITE,2);
       caption("http://192.168.4.1",166,0x07ff,2);
+      s.pushSprite(0,0);return;
+    }
+    if(colorBars && mode==Preview){
+      const uint16_t colors[]={TFT_RED,TFT_GREEN,TFT_BLUE};
+      for(int i=0;i<3;i++)s.fillRect(i*80,0,80,240,colors[i]);
       s.pushSprite(0,0);return;
     }
     if(look.mouth && !morph.hiddenEyes())mouth(mode==Speaking?level:0);
