@@ -1,0 +1,15 @@
+.pio/
+.venv/
+__pycache__/
+*.log
+*.bin
+*.key
+*.pem
+.env*
+*.db*
+*.sqlite*
+lib/opus/
+cloud/export/
+cloud/clips/
+cloud/*.pcm
+src/device_key.h
